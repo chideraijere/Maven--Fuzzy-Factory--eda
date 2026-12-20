@@ -1,12 +1,5 @@
-# Raw and generated data (large files)
+# raw data is large (sessions 42 MB, pageviews 57 MB): download it separately, see data/README.md
 data/*.csv
-data/*.xlsx
-Cleaned_Online_Retail.csv
-CleanedData.csv
-
-# Python and Jupyter
-__pycache__/
-*.pyc
 .ipynb_checkpoints/
-.venv/
+__pycache__/
 .DS_Store

@@ -1,100 +1,64 @@
-# Online Retail Sales Analysis
+# Maven Fuzzy Factory: E-commerce Sales and Customer Behaviour EDA
 
-An end-to-end analysis of one year of transactions from a UK-based online gift retailer, built with Python. The project cleans messy transaction data, measures revenue, products, countries, customers and timing, and ends with clear business recommendations.
+**AnalystLab Africa Experience Lab, Week 2, Track 2 (Data Science)** | Ijere Rita Chidera | #AnalystLabAfrica
 
-![Dashboard](images/dashboard.png)
+Exploratory data analysis of an online toy store's website traffic, orders, products and refunds (19 Mar 2012 to 19 Mar 2015) using Python, pandas, matplotlib, seaborn and SciPy.
 
-## Business questions
-
-1. How much revenue was made, and how did it change month to month?
-2. Which products drive revenue?
-3. Which countries buy the most?
-4. How dependent is the business on its top customers?
-5. When do customers buy (day and hour)?
-6. How much is lost to returns and cancellations?
-
-## Key findings
+## Headline numbers
 
 | Metric | Value |
 |---|---|
-| Net revenue (sales minus returns) | £9.77M |
-| Orders / identified customers | 19,773 / 4,334 |
-| Average order value | £518 (median £302) |
-| Return rate | 4.6% of gross sales |
-| Share of revenue from the UK | 84.8% |
-| Share of revenue from September to November | 36% |
-| Top 20% of customers' share of revenue | about 74% |
+| Website sessions | 472,871 |
+| Orders | 32,313 |
+| Revenue | $1,938,510 |
+| Session-to-order conversion | 6.83% |
+| Average order value | $59.99 |
+| Refunds | 1,731 items, $85,339 (4.4% of revenue) |
 
-1. **Revenue is strongly seasonal.** November was about 2.3 times an average month from January to August.
-2. **The UK is the business**, but international orders are larger on average (about £813 vs £487).
-3. **A small group of customers carries the revenue**, while 65% of customers order more than once.
-4. **Sales follow office hours.** 74% of sales happen between 10:00 and 15:59, and there are no Saturday transactions.
-5. **No single product dominates.** The top 10 products make only 8.2% of revenue across about 3,800 products.
+## Key insights
 
-Full write-up with charts: [`reports/Online_Retail_Sales_Report.pdf`](reports/Online_Retail_Sales_Report.pdf)
+- Revenue grew strongly: $1,938,510 from 32,313 orders (AOV $59.99), with 2014 revenue +174% on 2013. Peak month was Dec 2014 ($144,823) and the weakest full month Apr 2012 ($4,949). Action: set targets against this growth curve and fund the Q4 peak early.
+- Seasonality is strong: November and December carry 30% of revenue across the two full years. Action: build stock, support capacity and campaign budgets ahead of October.
+- The Original Mr. Fuzzy generates 62.5% of item revenue and is the primary item in 74% of orders; The Hudson River Mini bear is the most common add-on. Action: bundle the top add-on with the flagship at checkout to lift AOV.
+- 'gsearch / nonbrand' supplies 59.8% of sessions at 6.66% conversion, so the business depends heavily on one paid channel. 'bsearch / brand' converts best (8.86%) while 'socialbook / pilot' converts worst (1.08%). Action: move budget from the weakest channels towards high-intent brand and organic traffic and reduce single-channel risk.
+- Desktop converts at 8.50% vs 3.09% on mobile (2.8x gap) although mobile is 31% of traffic. The biggest mobile drop-off is at 'Product detail page' (step conversion 68% vs 85% on desktop). Action: fix that step of the mobile journey first, and review mobile bids until conversion improves.
+- Landing pages differ a lot: /lander-5 converts at 10.17% vs /lander-3 at 3.39% (bounce 50%). Landing pages were launched at different dates, so this is directional. Action: send more traffic to the best performer and keep testing.
+- Refunds total $85,339 (4.4% of revenue). The Birthday Sugar Panda has the highest refund rate (6.0%), and The Original Mr. Fuzzy accounts for the most refunded value ($61,838). Returning sessions convert at 7.83% vs 6.64% for new visitors. Action: investigate product quality or expectation gaps behind refunds and invest in retention.
 
-## A data quality lesson
+## What is in this repo
 
-Two single orders (80,995 paper craft birds and 74,215 storage jars) were placed and then cancelled in full. A naive analysis that ignores cancellations ranks these as the top product and makes their buyers the top customers. This project separates **sales** from **returns** and ranks everything by **net revenue** to avoid that mistake.
-
-## How the data was cleaned
-
-| Step | Rule |
+| Path | Contents |
 |---|---|
-| 1 | Trim spaces and quotes, parse dates |
-| 2 | Remove 5,268 exact duplicate rows |
-| 3 | Remove postage, fees and manual adjustments (not products) |
-| 4 | Use one description per product code |
-| 5 | Split into sales (positive quantity and price) and returns (cancelled invoices starting with "C") |
-| 6 | Remove zero-price rows and stock write-offs that are not real sales |
+| `Track2_EDA_Maven_Fuzzy_Factory.ipynb` | Full notebook with outputs (data exploration, 8 EDA questions, statistics, insights) |
+| `track2_eda.py` | The same analysis as a Python script |
+| `build_report.py` | Builds the PDF report from the saved tables and figures |
+| `reports/EDA_Report.pdf` | EDA report |
+| `figures/` | 11 charts (PNG) |
+| `tables/` | Result tables (CSV) and test statistics (JSON) |
+| `insights.md` | Business insights and recommendations |
+| `docs/` | Video script and social post drafts |
+| `data/` | Put the CSV files here (see `data/README.md`) |
 
-About 25% of sales lines have no `CustomerID`, so customer-level results cover identified customers only. The cleaning logic lives in [`src/retail_utils.py`](src/retail_utils.py).
+## How the assignment tasks are covered
 
-## Repository structure
+- **Task 1, data exploration:** load six tables, shapes and dtypes, nulls and duplicates, key and orphan checks, cleaning, session-level master table.
+- **Task 2, EDA:** revenue over time, top products, purchasing patterns, marketing channels, mobile vs desktop, conversion, refunds by product, new vs returning sessions. Extra: landing pages and the checkout funnel by device.
+- **Task 3, statistics:** descriptive statistics, sessions vs orders correlation, period comparisons (Mann-Whitney, Welch t-test), chi-square tests, sales vs refunds, 11 visualisations.
+- **Task 4, interpretation:** seven evidence-based insights with recommendations.
 
+## Run it
+
+```bash
+pip install -r requirements.txt
+# add the CSVs to data/
+jupyter notebook Track2_EDA_Maven_Fuzzy_Factory.ipynb     # Run All
+# or
+python track2_eda.py && python build_report.py
 ```
-online-retail-sales-analysis/
-├── README.md
-├── requirements.txt
-├── LICENSE
-├── data/
-│   └── README.md                       # how to get the dataset (not stored here)
-├── src/
-│   └── retail_utils.py                 # cleaning functions
-├── notebooks/
-│   └── online_retail_analysis.ipynb    # full analysis with charts
-├── images/                             # charts used in the notebook and README
-└── reports/
-    ├── Online_Retail_Sales_Report.pdf  # professional summary report
-    └── summary_metrics.csv
-```
 
-## How to run it
+## Notes and limitations
 
-1. Clone the repository and install the requirements:
-   ```bash
-   git clone https://github.com/<your-username>/online-retail-sales-analysis.git
-   cd online-retail-sales-analysis
-   pip install -r requirements.txt
-   ```
-2. Download the dataset and save it as `data/Online_Retail.csv` (see [`data/README.md`](data/README.md)).
-3. Open `notebooks/online_retail_analysis.ipynb` in Jupyter and choose **Kernel > Restart & Run All**.
-
-## Tools
-
-Python, pandas, matplotlib, seaborn, Jupyter Notebook.
-
-## Limitations
-
-- December 2011 contains only 9 days of data, so it should not be compared with other months.
-- One year of data cannot confirm that the seasonal pattern repeats every year.
-- Cancelled invoices cannot always be matched to the original order, so returns are netted by product and month.
-- There is no cost data, so the analysis covers revenue, not profit.
-
-## Data source
-
-[UCI Machine Learning Repository: Online Retail dataset](https://archive.ics.uci.edu/dataset/352/online+retail) (Chen, D., 2015). Transactions from 1 December 2010 to 9 December 2011.
-
-## Author
-
-**Ijere Rita Chidera**, Data Analyst
+- The first and last calendar months are partial and are excluded when naming peak and lowest months; only 2013 and 2014 are full years.
+- Missing UTM values are meaningful (direct and organic traffic), so they are labelled rather than dropped.
+- Landing-page and channel comparisons are observational, not controlled experiments.
+- Only four products exist, so product-level correlations are indicative only.
